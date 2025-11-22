@@ -12,5 +12,7 @@ add_executable(TI_301_PJT
     hasse.h
     markov.c
     markov.h
+    matrix.c
+    matrix.h
     hasse.c)
 
