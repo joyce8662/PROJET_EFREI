@@ -3,6 +3,7 @@
 #include "utils.h"
 #include "markov.h"
 #include "tarjan.h"
+#include "matrix.h"
 
 void verify_graph_edges(const liste_adjacence *graph)
 {
@@ -105,6 +106,32 @@ int main()
 
 	printf("\n=== ANALYSE DES CARACTERISTIQUES ===\n");
 	analyze_graph_characteristics(partition, graphe);
+
+	printf("\n=== AFFICHAGE DE LA MATRICE M ===\n");
+	t_matrix M = adjacencyListToMatrix(graphe);
+	printMatrix(M);
+
+	printf("\n=== CALCUL DE M^3 ===\n");
+	t_matrix M3 = matrixPower(M, 3);
+	printMatrix(M3);
+
+	printf("\n=== CALCUL DE M^7 ===\n");
+	t_matrix M7 = matrixPower(M, 7);
+	printMatrix(M7);
+
+	printf("\n=== RECHERCHE DE LA DISTRIBUTION LIMITE ===\n");
+	findLimit(graphe, 0.01f);
+
+	printf("\n=== TEST EXTRACTION SOUS-MATRICES ===\n");
+	printf("\n=== SOUS-MATRICES ===\n");
+	testerSousMatrices(graphe, partition);
+
+	printf("\n=== NETTOYAGE MEMOIRE ===\n");
+	free_partition(partition);
+	graph_free(graphe);
+	freeMatrix(&M);
+	freeMatrix(&M3);
+	freeMatrix(&M7);
 
 	printf("\n=== NETTOYAGE MEMOIRE ===\n");
 	free_partition(partition);
